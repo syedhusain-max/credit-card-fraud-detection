@@ -3,7 +3,7 @@
 **Flags fraudulent card transactions by combining a deep-learning autoencoder, which learns what "normal" looks like, with XGBoost, which learns from known fraud. It also lets a fraud team choose its own trade-off between catching fraud and blocking good customers.**
 
 [![Live app](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://YOUR-APP.streamlit.app)
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YOUR-USERNAME/credit-card-fraud-detection/blob/main/notebooks/train_colab.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/syedhusain-max/credit-card-fraud-detection/blob/main/notebooks/train_colab.ipynb)
 ![Python](https://img.shields.io/badge/Python-3.10+-blue)
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-Autoencoder-orange)
 ![XGBoost](https://img.shields.io/badge/XGBoost-hybrid-green)
