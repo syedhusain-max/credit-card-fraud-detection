@@ -100,4 +100,4 @@ Python · pandas · NumPy · TensorFlow / Keras (autoencoder) · XGBoost · scik
 
 Dataset: "Credit Card Fraud Detection" by the Machine Learning Group, Université Libre de Bruxelles (ULB) and Worldline, on [Kaggle](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud). A small sample of test transactions is included here for the demo.
 
-Built by **Syed Mudassir Husain** · [LinkedIn](https://www.linkedin.com/in/YOUR-LINKEDIN)
+Built by **Syed Mudassir Husain** · [LinkedIn](https://www.linkedin.com/in/syedmudassirhusain/)
