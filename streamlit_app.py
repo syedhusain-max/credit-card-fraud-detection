@@ -58,6 +58,81 @@ def unusual_text(err: float) -> str:
     return "looks like a typical normal transaction"
 
 
+def show_tradeoff():
+    """Hybrid vs XGBoost alone, read from the real outputs/metrics.json (no typed-in numbers)."""
+    path = ROOT / "outputs" / "metrics.json"
+    if not path.exists():
+        return
+    models = json.loads(path.read_text()).get("models", {})
+    xg = models.get("XGBoost")
+    hy = models.get("Hybrid: XGBoost + autoencoder")
+    if not xg or not hy:
+        return
+
+    st.subheader("Did adding the autoencoder help? An honest comparison")
+    st.write(
+        "Both models below use their own default alert level, chosen on validation data. "
+        "Green arrows mean the hybrid is better than XGBoost alone; red arrows mean it is worse."
+    )
+    fa_diff = hy["false_alarms"] - xg["false_alarms"]
+    caught_diff = hy["frauds_caught"] - xg["frauds_caught"]
+    # Differences of the rounded percentages, so they always match the numbers shown.
+    money_diff = round(hy["fraud_amount_caught_pct"] * 100) - round(
+        xg["fraud_amount_caught_pct"] * 100
+    )
+    prec_diff = round(hy["precision"] * 100) - round(xg["precision"] * 100)
+
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric(
+        "Customers wrongly blocked",
+        f"{hy['false_alarms']}",
+        delta=f"{fa_diff:+d} vs XGBoost ({xg['false_alarms']})",
+        delta_color="inverse",
+    )
+    c2.metric(
+        "Alerts that are real fraud",
+        f"{hy['precision']:.0%}",
+        delta=f"{prec_diff:+.0f} pts vs XGBoost ({xg['precision']:.0%})",
+    )
+    c3.metric(
+        "Frauds caught",
+        f"{hy['frauds_caught']} of {hy['frauds_total']}",
+        delta=f"{caught_diff:+d} vs XGBoost ({xg['frauds_caught']})",
+    )
+    c4.metric(
+        "Fraud money caught",
+        f"{hy['fraud_amount_caught_pct']:.0%}",
+        delta=f"{money_diff:+.0f} pts vs XGBoost ({xg['fraud_amount_caught_pct']:.0%})",
+    )
+
+    gains, costs = [], []
+    (gains if fa_diff < 0 else costs if fa_diff > 0 else []).append(
+        f"{abs(fa_diff)} {'fewer' if fa_diff < 0 else 'more'} customers wrongly blocked"
+    )
+    (gains if prec_diff > 0 else costs if prec_diff < 0 else []).append(
+        f"alerts {'more' if prec_diff > 0 else 'less'} often real fraud "
+        f"({hy['precision']:.0%} vs {xg['precision']:.0%})"
+    )
+    (gains if caught_diff > 0 else costs if caught_diff < 0 else []).append(
+        f"{abs(caught_diff)} {'more' if caught_diff > 0 else 'fewer'} frauds caught"
+    )
+    (gains if money_diff > 0 else costs if money_diff < 0 else []).append(
+        f"{abs(money_diff):.0f} points {'more' if money_diff > 0 else 'less'} of the fraud money caught"
+    )
+    lines = []
+    if gains:
+        lines.append("**What the autoencoder adds:** " + ", ".join(gains) + ".")
+    if costs:
+        lines.append("**What it costs:** " + ", ".join(costs) + ".")
+    lines.append(
+        "Neither model is simply 'better'. A bank that cares most about not annoying good "
+        "customers would prefer the hybrid; one that cares most about stopping fraud losses "
+        "might prefer XGBoost alone, or lower the hybrid's alert level in the "
+        "**Choose the alert level** tab."
+    )
+    st.info("\n\n".join(lines))
+
+
 # ------------------------------------------------------------------------------ page
 st.title("💳 Credit Card Fraud Detector")
 st.caption(
@@ -256,6 +331,7 @@ with tab_model:
     results = ROOT / "outputs" / "RESULTS.md"
     if results.exists():
         st.markdown(results.read_text())
+    show_tradeoff()
     for name, caption in [
         ("pr_curves.png", "Precision vs recall for all three approaches"),
         (

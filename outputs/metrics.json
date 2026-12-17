@@ -1,0 +1,48 @@
+{
+  "models": {
+    "Autoencoder (unsupervised)": {
+      "pr_auc": 0.13227140262368461,
+      "roc_auc": 0.9331767656347965,
+      "precision": 0.23478260869565218,
+      "recall": 0.36,
+      "f1": 0.28421052631578947,
+      "threshold": 9.023088455200195,
+      "frauds_caught": 27,
+      "frauds_total": 75,
+      "false_alarms": 88,
+      "fraud_amount_caught_pct": 0.06233196968403184,
+      "false_alarms_per_10k": 15.469263627893897
+    },
+    "XGBoost": {
+      "pr_auc": 0.8034816584199655,
+      "roc_auc": 0.9807304539408536,
+      "precision": 0.890625,
+      "recall": 0.76,
+      "f1": 0.8201438848920863,
+      "threshold": 0.9003867506980896,
+      "frauds_caught": 57,
+      "frauds_total": 75,
+      "false_alarms": 7,
+      "fraud_amount_caught_pct": 0.6586646069610804,
+      "false_alarms_per_10k": 1.2305096067642871
+    },
+    "Hybrid: XGBoost + autoencoder": {
+      "pr_auc": 0.8039935383919916,
+      "roc_auc": 0.9758995904160881,
+      "precision": 0.9322033898305084,
+      "recall": 0.7333333333333333,
+      "f1": 0.8208955223880597,
+      "threshold": 0.9064726829528809,
+      "frauds_caught": 55,
+      "frauds_total": 75,
+      "false_alarms": 4,
+      "fraud_amount_caught_pct": 0.5246064953177925,
+      "false_alarms_per_10k": 0.7031483467224499
+    }
+  },
+  "n_train": 170884,
+  "n_val": 56961,
+  "n_test": 56962,
+  "ae_mean_error_train_normal": 0.33517032861709595,
+  "ae_mean_error_val_normal": 0.5724804401397705
+}
